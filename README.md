@@ -15,7 +15,7 @@ This work also supports my final-semester project (IDP) for the **M.Sc. Cyber Se
 |---|---|---|---|---|
 | 1 | Foundations of Cybersecurity (Foundation & Environment Setup) | Days 1-12 | Completed | [`task-01-foundation-lab/`](task-01-foundation-lab/) |
 | 2 | Network Security & Scanning | Days 13-24 | Completed | [`task-02-network-security-scanning/`](task-02-network-security-scanning/) |
-| 3 | Web Application Security | Days 25-36 | Pending | `task-03-web-application-security/` |
+| 3 | Web Application Security | Days 25-36 | Completed | [`task-03-web-application-security/`](task-03-web-application-security/) |
 | 4 | Exploitation & System Security | Days 37-48 | Pending | `task-04-exploitation-system-security/` |
 | 5 | Capstone Project & Incident Response | Days 49-60 | Pending | `task-05-capstone-incident-response/` |
 
@@ -30,9 +30,27 @@ Each task folder is added as the task is worked on.
 - Tool familiarization: Wireshark, Nmap, Burp Suite, Netcat
 - Lab Setup Report with screenshots
 
+## Task 2 Highlights
+
+- Passive and active reconnaissance: Whois, Nslookup, Google Dorking, Shodan, ping sweep, banner grabbing
+- Nmap TCP/UDP scanning, service version detection, OS detection, HTML scan report
+- OpenVAS/GVM vulnerability scan of Metasploitable2 (13 Critical / 9 High / 40 Medium / 6 Low findings)
+- Wireshark capture and analysis of HTTP/FTP/DNS traffic and a simulated SYN flood (hping3)
+- iptables firewall rule demonstrating a blocked port scan
+
+## Task 3 Highlights
+
+- OWASP Top 10 testing against DVWA at Low, High and Impossible security levels
+- SQL Injection: full data dump at Low, still exploitable at High (session-based input), blocked by prepared statements at Impossible
+- Stored & Reflected XSS: exploited at Low, Reflected XSS blocked by filtering at High
+- CSRF: silent password change at Low via a crafted auto-submitting HTML page, blocked by token validation at High
+- Local & Remote File Inclusion: `/etc/passwd` read via LFI; RFI blocked by `allow_url_include=Off`
+- Burp Suite: intercepted and modified a live login request; fuzzed the login form with Intruder
+- Hardened DVWA's own Nginx config with missing security headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), verified before/after with curl
+
 ## Tools
 
-Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, Metasploit, Wazuh SIEM, Python.
+Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, Metasploit, OpenVAS/GVM, DVWA, Nginx, Wazuh SIEM, Python.
 
 ## Repository Structure
 
@@ -54,38 +72,28 @@ Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, M
 ├── task-02-network-security-scanning/
 │   ├── README.md
 │   ├── notes/
-│   │   ├── 01-reconnaissance.md
-│   │   ├── 02-port-service-scanning.md
-│   │   ├── 03-vulnerability-scanning-openvas.md
-│   │   ├── 04-wireshark-traffic-analysis.md
-│   │   └── 05-firewall-iptables.md
 │   ├── lab-guide.md
 │   ├── scripts/
-│   │   └── scan-target.sh
-│   ├── scans/                    (Nmap output files: .nmap, .gnmap, .xml)
-│   ├── reports/                  (OpenVAS PDF report)
-│   ├── captures/                 (Wireshark .pcapng files)
+│   ├── captures/
+│   ├── reports/
 │   ├── screenshots/
 │   ├── video-script.md
 │   └── Task2_Network_Scanning_Report.docx
-├── task-03-web-application-security/         (coming)
+├── task-03-web-application-security/
+│   ├── README.md
+│   ├── notes/
+│   ├── scripts/
+│   ├── screenshots/
+│   ├── video-script.md
+│   └── Task3_Security_Testing_Report.docx
 ├── task-04-exploitation-system-security/     (coming)
 └── task-05-capstone-incident-response/       (coming)
 ```
 
 ## Methodology
 
-Each task folder contains the objective, setup, steps performed, findings with screenshots, and a conclusion.
+Each task follows the same approach: set up or extend the isolated lab, carry out the required technique against my own VMs/applications only, capture evidence as screenshots and tool output, document findings and mitigations in a written report, and record a short demo video summarizing the work. All offensive techniques (scanning, exploitation, password attacks, traffic manipulation) are performed exclusively against systems I own and control (Metasploitable2, DVWA, my own Kali VM) — never against third-party or production systems.
 
-## Ethical Disclaimer
+## Disclaimer
 
-All testing is performed only in legal lab environments (my own isolated VMs, DVWA, Metasploitable, TryHackMe, Hack The Box) or on systems I am explicitly authorised to test. This repository contains [...]
-
-## Connect
-
-- LinkedIn: https://www.linkedin.com/in/tallurianilbabu
-- Portfolio: https://talluri-anil-babu-portfolio.netlify.app/
-
-## License
-
-Released under the MIT License. See [LICENSE](LICENSE).
+This repository is for educational purposes as part of a supervised cybersecurity internship. All testing was performed in an isolated virtual lab against intentionally vulnerable applications I set up myself. No real-world systems were scanned, attacked, or otherwise affected.
