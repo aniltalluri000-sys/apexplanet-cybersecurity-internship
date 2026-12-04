@@ -61,7 +61,7 @@ DVWA, Kali Linux, Burp Suite Community Edition, Nginx, curl, Python (local HTTP 
 
 - [x] Security Testing Report (SQLi, XSS, CSRF, LFI/RFI, Burp, Headers — with screenshots)
 - [x] GitHub Repo with attack scenarios + mitigation notes
-- [x] 8-minute Demo Video (LinkedIn "Featured")
+- [x] 8-minute Demo Video (LinkedIn "Featured"): https://www.linkedin.com/feed/update/urn:li:activity:7534301954827739136/
 
 ## Disclaimer
 
