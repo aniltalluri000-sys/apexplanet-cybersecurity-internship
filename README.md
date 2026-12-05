@@ -16,7 +16,7 @@ This work also supports my final-semester project (IDP) for the **M.Sc. Cyber Se
 | 1 | Foundations of Cybersecurity (Foundation & Environment Setup) | Days 1-12 | Completed | [`task-01-foundation-lab/`](task-01-foundation-lab/) |
 | 2 | Network Security & Scanning | Days 13-24 | Completed | [`task-02-network-security-scanning/`](task-02-network-security-scanning/) |
 | 3 | Web Application Security | Days 25-36 | Completed | [`task-03-web-application-security/`](task-03-web-application-security/) |
-| 4 | Exploitation & System Security | Days 37-48 | Pending | `task-04-exploitation-system-security/` |
+| 4 | Exploitation & System Security | Days 37-48 | Completed | [`task-04-exploitation-system-security/`](task-04-exploitation-system-security/) |
 | 5 | Capstone Project & Incident Response | Days 49-60 | Pending | `task-05-capstone-incident-response/` |
 
 Each task folder is added as the task is worked on.
@@ -48,9 +48,18 @@ Each task folder is added as the task is worked on.
 - Burp Suite: intercepted and modified a live login request; fuzzed the login form with Intruder
 - Hardened DVWA's own Nginx config with missing security headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), verified before/after with curl
 
+## Task 4 Highlights
+
+- Full penetration testing workflow: Reconnaissance → Scanning → Exploitation → Post-Exploitation → Reporting
+- Metasploit exploitation of the vsftpd 2.3.4 backdoor on Metasploitable2 — unauthenticated root shell obtained both via an automated Meterpreter session and a manual netcat connection
+- Password attacks: SSH brute-forced with Hydra (msfadmin/msfadmin found); `/etc/shadow` dumped and 4/6 hashes cracked with John the Ripper
+- Social engineering: simulated phishing login page built and demonstrated safely, with awareness training notes (training only, no real credential capture)
+- Malware basics: static (file/hashes/strings) and dynamic (strace) analysis of a benign, self-written sample
+- System hardening: patches applied (648 packages), iptables SSH rate-limiting + backdoor-port DROP rule, unused service disabled
+
 ## Tools
 
-Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, Metasploit, OpenVAS/GVM, DVWA, Nginx, Wazuh SIEM, Python.
+Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, Metasploit, Hydra, John the Ripper, strace, iptables, OpenVAS/GVM, DVWA, Nginx, Wazuh SIEM, Python.
 
 ## Repository Structure
 
@@ -86,7 +95,13 @@ Kali Linux, VirtualBox, Nmap, Wireshark, TCPdump, Burp Suite, Netcat, OpenSSL, M
 │   ├── screenshots/
 │   ├── video-script.md
 │   └── Task3_Security_Testing_Report.docx
-├── task-04-exploitation-system-security/     (coming)
+├── task-04-exploitation-system-security/
+│   ├── README.md
+│   ├── notes/
+│   ├── scripts/
+│   ├── screenshots/
+│   ├── video-script.md
+│   └── Task4_Penetration_Testing_Report.docx
 └── task-05-capstone-incident-response/       (coming)
 ```
 
